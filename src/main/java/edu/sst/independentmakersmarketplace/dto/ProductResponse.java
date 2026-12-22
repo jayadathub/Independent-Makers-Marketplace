@@ -1,11 +1,11 @@
-package edu.sst.independentmakersmarketplace.dto.product;
+package edu.sst.independentmakersmarketplace.dto;
 
 import edu.sst.independentmakersmarketplace.entity.Product;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
-public class ProductResponseDTO {
+public class ProductResponse {
 
     private Long id;
     private String productName;
@@ -16,11 +16,11 @@ public class ProductResponseDTO {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    public ProductResponseDTO() {
+    public ProductResponse() {
     }
 
-    public static ProductResponseDTO from(Product product) {
-        ProductResponseDTO response = new ProductResponseDTO();
+    public static ProductResponse from(Product product) {
+        ProductResponse response = new ProductResponse();
         response.id = product.getId();
         response.productName = product.getProductName();
         response.description = product.getDescription();

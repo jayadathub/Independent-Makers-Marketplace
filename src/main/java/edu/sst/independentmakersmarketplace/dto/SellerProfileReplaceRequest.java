@@ -1,4 +1,4 @@
-package edu.sst.independentmakersmarketplace.dto.seller;
+package edu.sst.independentmakersmarketplace.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Size;
 
 import java.util.List;
 
-public class CreateSellerProfileRequestDTO {
+public class SellerProfileReplaceRequest {
 
     @NotBlank(message = "Shop name is required and must not be blank")
     @Size(min = 2, max = 100, message = "Shop name must be between 2 and 100 characters")
@@ -28,7 +28,7 @@ public class CreateSellerProfileRequestDTO {
             @Size(max = 100, message = "Maker category must not exceed 100 characters")
             String> makerCategories;
 
-    public CreateSellerProfileRequestDTO() {
+    public SellerProfileReplaceRequest() {
     }
 
     public String getShopName() {

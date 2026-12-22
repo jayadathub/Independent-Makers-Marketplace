@@ -49,8 +49,7 @@ public class SellerProfile {
     @OneToMany(
             mappedBy = "seller",
             fetch = FetchType.LAZY,
-            cascade = CascadeType.ALL,
-            orphanRemoval = true
+            cascade = CascadeType.ALL
     )
     @JsonIgnore
     private List<Product> products = new ArrayList<>();
