@@ -1,0 +1,29 @@
+{
+  "info": {
+    "name": "Independent Makers Marketplace",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8080" }, { "key": "sellerId", "value": "1" }, { "key": "listingId", "value": "1" }],
+  "item": [
+    { "name": "Create seller", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/profiles", "body": { "mode": "raw", "raw": "{\n  \"shopName\": \"Clay Studio\",\n  \"contactEmail\": \"clay@example.test\",\n  \"shopDescription\": \"Makes ceramic kitchenware\",\n  \"makerCategories\": [\"ceramics\"]\n}" } } },
+    { "name": "List sellers", "request": { "method": "GET", "url": "{{baseUrl}}/api/profiles" } },
+    { "name": "Get seller", "request": { "method": "GET", "url": "{{baseUrl}}/api/profiles/{{sellerId}}" } },
+    { "name": "Replace seller", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/profiles/{{sellerId}}", "body": { "mode": "raw", "raw": "{\n  \"shopName\": \"Clay Studio Collective\",\n  \"contactEmail\": \"clay@example.test\",\n  \"shopDescription\": \"Handmade ceramic kitchenware\",\n  \"makerCategories\": [\"ceramics\", \"pottery\"]\n}" } } },
+    { "name": "Patch seller, one field plus explicit null", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/profiles/{{sellerId}}", "body": { "mode": "raw", "raw": "{\n  \"shopName\": null,\n  \"shopDescription\": \"Wheel-thrown stoneware\"\n}" } } },
+    { "name": "Search sellers by mixed-case tag", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/profiles/search?tag=CERAMICS", "host": ["{{baseUrl}}"], "path": ["api", "profiles", "search"], "query": [{ "key": "tag", "value": "CERAMICS" }] } } },
+    { "name": "Create listing", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/listings", "body": { "mode": "raw", "raw": "{\n  \"productName\": \"Glazed tea mug\",\n  \"description\": \"Handmade blue stoneware mug\",\n  \"categoryTags\": [\"drinkware\"],\n  \"sellerId\": {{sellerId}}\n}" } } },
+    { "name": "List listings", "request": { "method": "GET", "url": "{{baseUrl}}/api/listings" } },
+    { "name": "Get listing", "request": { "method": "GET", "url": "{{baseUrl}}/api/listings/{{listingId}}" } },
+    { "name": "Replace listing", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/listings/{{listingId}}", "body": { "mode": "raw", "raw": "{\n  \"productName\": \"Speckled glazed tea mug\",\n  \"description\": \"Handmade blue speckled stoneware mug\",\n  \"categoryTags\": [\"drinkware\", \"kitchenware\"],\n  \"sellerId\": {{sellerId}}\n}" } } },
+    { "name": "Patch listing", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/listings/{{listingId}}", "body": { "mode": "raw", "raw": "{\n  \"description\": \"Updated mug description\"\n}" } } },
+    { "name": "Search listings by mixed-case tag", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/listings/search?tag=Drinkware", "host": ["{{baseUrl}}"], "path": ["api", "listings", "search"], "query": [{ "key": "tag", "value": "Drinkware" }] } } },
+    { "name": "Search listings by existing owner", "request": { "method": "GET", "url": "{{baseUrl}}/api/listings/by-owner/{{sellerId}}" } },
+    { "name": "Search listings by unknown owner", "request": { "method": "GET", "url": "{{baseUrl}}/api/listings/by-owner/9999" } },
+    { "name": "No-match seller search", "request": { "method": "GET", "url": "{{baseUrl}}/api/profiles/search?tag=nonexistent" } },
+    { "name": "Blank seller search", "request": { "method": "GET", "url": "{{baseUrl}}/api/profiles/search?tag=%20%20%20" } },
+    { "name": "Duplicate email", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/profiles", "body": { "mode": "raw", "raw": "{\n  \"shopName\": \"Another Studio\",\n  \"contactEmail\": \"CLAY@example.test\",\n  \"shopDescription\": \"Also ceramics\",\n  \"makerCategories\": [\"ceramics\"]\n}" } } },
+    { "name": "Missing seller", "request": { "method": "GET", "url": "{{baseUrl}}/api/profiles/9999" } },
+    { "name": "Missing listing", "request": { "method": "GET", "url": "{{baseUrl}}/api/listings/9999" } },
+    { "name": "Invalid seller", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/api/profiles", "body": { "mode": "raw", "raw": "{\n  \"shopName\": \"\",\n  \"contactEmail\": \"not-an-email\",\n  \"shopDescription\": \"\",\n  \"makerCategories\": []\n}" } } }
+  ]
+}
